@@ -1,9 +1,9 @@
-import { EditableSpan } from "@/common/components"
+import { EditableSpan } from "@/common/components/EditableSpan/EditableSpan"
 import { useAppDispatch } from "@/common/hooks"
 import {
   changeTodolistTitleTC,
   deleteTodolistTC,
-  type DomainTodolist,
+  type DomainTodolist
 } from "@/features/todolists/model/todolists-slice"
 import DeleteIcon from "@mui/icons-material/Delete"
 import IconButton from "@mui/material/IconButton"
@@ -26,12 +26,14 @@ export const TodolistTitle = ({ todolist }: Props) => {
     dispatch(changeTodolistTitleTC({ id, title }))
   }
 
+  const isTodolistStatusLoading = entityStatus === "loading"
+
   return (
     <div className={styles.container}>
       <h3>
-        <EditableSpan value={title} onChange={changeTodolistTitle} />
+        <EditableSpan value={title} onChange={changeTodolistTitle} disabled={isTodolistStatusLoading} />
       </h3>
-      <IconButton onClick={deleteTodolist} disabled={entityStatus === "loading"}>
+      <IconButton onClick={deleteTodolist} disabled={isTodolistStatusLoading}>
         <DeleteIcon />
       </IconButton>
     </div>

@@ -62,7 +62,7 @@ export const authSlice = createAppSlice({
           await authApi.me()
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { isLoggedIn: true }
-        } catch (error: any) {
+        } catch (error) {
           handleServerError(error, dispatch)
           return rejectWithValue(null)
         }

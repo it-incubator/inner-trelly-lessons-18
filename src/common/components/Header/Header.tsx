@@ -1,16 +1,16 @@
-import { changeThemeModeAC, selectAppStatus, selectThemeMode } from "@/app/app-slice.ts"
+import { changeThemeModeAC, selectAppStatus, selectThemeMode } from "@/app/app-slice"
 import { useAppDispatch, useAppSelector } from "@/common/hooks"
 import { containerSx } from "@/common/styles"
 import { getTheme } from "@/common/theme"
 import { NavButton } from "@/common/components/NavButton/NavButton"
 import { logoutTC, selectIsLoggedIn } from "@/features/auth/model/auth-slice"
 import MenuIcon from "@mui/icons-material/Menu"
+import LinearProgress from "@mui/material/LinearProgress"
 import AppBar from "@mui/material/AppBar"
 import Container from "@mui/material/Container"
 import IconButton from "@mui/material/IconButton"
 import Switch from "@mui/material/Switch"
 import Toolbar from "@mui/material/Toolbar"
-import LinearProgress from "@mui/material/LinearProgress"
 
 export const Header = () => {
   const isLoggedIn = useAppSelector(selectIsLoggedIn)

@@ -6,12 +6,12 @@ import { type DomainTask, domainTaskSchema, type UpdateTaskModel } from "@/featu
 import { createTodolistTC, deleteTodolistTC } from "./todolists-slice"
 
 export const tasksSlice = createAppSlice({
-  name: "tasks",
+  name: 'tasks',
   initialState: {} as TasksState,
   selectors: {
     selectTasks: (state) => state,
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
       .addCase(createTodolistTC.fulfilled, (state, action) => {
         state[action.payload.todolist.id] = []
@@ -32,7 +32,7 @@ export const tasksSlice = createAppSlice({
           domainTaskSchema.array().parse(tasks)
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { todolistId, tasks }
-        } catch (error: any) {
+        } catch (error) {
           handleServerError(error, dispatch)
           return rejectWithValue(null)
         }
@@ -50,7 +50,7 @@ export const tasksSlice = createAppSlice({
           const task = await tasksApi.createTask(payload)
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
-        } catch (error: any) {
+        } catch (error) {
           handleServerError(error, dispatch)
           return rejectWithValue(null)
         }
@@ -68,7 +68,7 @@ export const tasksSlice = createAppSlice({
           await tasksApi.deleteTask(payload)
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return payload
-        } catch (error: any) {
+        } catch (error) {
           handleServerError(error, dispatch)
           return rejectWithValue(null)
         }
@@ -95,7 +95,7 @@ export const tasksSlice = createAppSlice({
           const task = await tasksApi.updateTask({ todolistId, taskId, model: domainModel })
           dispatch(setAppStatusAC({ status: "succeeded" }))
           return { task }
-        } catch (error: any) {
+        } catch (error) {
           handleServerError(error, dispatch)
           return rejectWithValue(null)
         }
@@ -110,12 +110,6 @@ export const tasksSlice = createAppSlice({
         },
       },
     ),
-    changeTaskTitleAC: create.reducer<{ todolistId: string; taskId: string; title: string }>((state, action) => {
-      const task = state[action.payload.todolistId].find((task) => task.id === action.payload.taskId)
-      if (task) {
-        task.title = action.payload.title
-      }
-    }),
   }),
 })
 
